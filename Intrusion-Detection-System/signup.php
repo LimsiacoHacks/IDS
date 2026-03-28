@@ -84,19 +84,19 @@
     <h1><img src="img/logo2.png" alt="Logo" width="150"></h1>
     <h3>Sign Up</h3>
     <form action="signup_process.php" method="post" onsubmit="return validatePassword() && validateContactNumber()">
-        <input type="text" name="FULLNAME" placeholder="Fullname" required><br>
-        <input type="email" name="EMAIL" placeholder="Email" required><br>
+        <input type="text" name="FULLNAME" placeholder="Fullname" autocomplete="off" required><br>
+        <input type="email" name="EMAIL" placeholder="Email" autocomplete="off" required><br>
 
         <?php if (isset($_GET['error']) && $_GET['error'] == 'email_taken'): ?>
             <span class="email-error">Email is already taken! Please use a different one.</span><br>
         <?php endif; ?>
 
-        <input type="text" name="CONTACT_NUM" maxlength="11" placeholder="Contact Number" required>
+        <input type="text" name="CONTACT_NUM" maxlength="11" placeholder="Contact Number" autocomplete="off" required>
         
         <span id="contactNumberError" class="error"></span><br>
 
-        <input type="password" name="PASSWORD" placeholder="Password" required><br>
-        <input type="password" name="CONFIRM_PASSWORD" placeholder="Confirm Password" required>
+        <input type="password" name="PASSWORD" placeholder="Password" autocomplete="off" required><br>
+        <input type="password" name="CONFIRM_PASSWORD" placeholder="Confirm Password" autocomplete="off" required>
         <span id="passwordError" class="error">Passwords do not match!</span>
         <span id="passwordLengthError" class="error">Password must be at least 8 characters long.</span><br>
 
